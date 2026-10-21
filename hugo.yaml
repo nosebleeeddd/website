@@ -1,6 +1,6 @@
 baseURL: "https://nosebleeeddd.github.io/website/"
 languageCode: "en-us"
-title: "-nosebleeeddd Customs"
+title: "-Nosebleeeddd Customs"
 theme: hugo-profile
 
 # Multilingual configuration
@@ -779,7 +779,7 @@ params:
   # projects
   projects:
     enable: true
-    title: "Builds/Services"
+    title: "Devices/Services"
     items:
       - title: Esp32 2.4GHz Jammer
         content: This 2.4GHz Device is a portable RF interference system designed to disrupt wireless communications by transmitting interference across selected radio-frequency bands.(WiFi,Bluetooth,Drones)
