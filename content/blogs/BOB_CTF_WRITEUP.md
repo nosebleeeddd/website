@@ -9,7 +9,7 @@ tags:
   - Writeup
   - Easy
   - Vulnhub
-image: /images/rtAC51u.jpg
+image: /images/bobvuln.png
 description: "A penetration testing walkthrough of the Bob 1.0.1 VulnHub machine, covering network discovery, web enumeration, initial access, credential extraction, and privilege escalation."
 toc: 
 ---
