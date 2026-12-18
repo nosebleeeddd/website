@@ -30,7 +30,7 @@ Unlike traditional web application exploitation, this machine provides an opport
 **Difficulty:** Intermediate  
 **Platform:** VulnHub  
 **Attacker Machine:** Kali Linux  
-**Debugger:** x32dbg / Immunity Debugger
+**Debugger:** x32dbg
 
 ---
 
