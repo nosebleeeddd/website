@@ -351,7 +351,7 @@ In little-endian byte representation:
 
 ### Using Mona.py
 
-Mona.py is a useful exploit-development plugin for x32dbg/WinDbg/Immunity Debugger.
+Mona.py is a useful exploit-development plugin for WinDbg(x)/Immunity Debugger.
 
 It automates searches for useful instructions, memory addresses, and module information.
 
