@@ -406,7 +406,7 @@ LPORT=443 \
 | LPORT | 443 |
 | Bad Character | `\x00` |
 | Encoder | x86/shikata_ga_nai |
-| Output Format | C |
+| Output Format | C byte array |
 
 The generated shellcode was copied into the Python exploit script.
 
