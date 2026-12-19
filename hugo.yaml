@@ -829,8 +829,8 @@ params:
           - icon: fa fa-envelope
             url: mailto:wiccadoves777@gmail.com
 
-      - title: Custom Build
-        content: Custom code, Devices, E-readers, Custom Electronics, Cybersecurity Hardware, Drones, Wardrivers, etc... &nbsp;&nbsp;I can build your ideas!
+      - title: Custom Build 
+        content: Custom code, Devices, E-readers, Custom Electronics, Cybersecurity Hardware, Drones, Wardrivers, Jammers, etc...                     I can build your ideas!
         image: /images/projects/frontPagePics_324x324.png
         featured:
           name: Quote
