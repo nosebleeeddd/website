@@ -11,7 +11,7 @@ tags:
   - Exploit Development
   - VulnHub
 image: /images/brainpan.png
-description: "A penetration testing walkthrough of the Brainpan VulnHub machine, covering network reconnaissance, service enumeration, buffer overflow exploitation, reverse shell access, and Linux privilege escalation."
+description: "A penetration testing walkthrough of the Brainpan VulnHub machine, covering network reconnaissance, service enumeration, stack-based buffer overflow, reverse shell access, and Linux privilege escalation."
 toc: true
 ---
 
