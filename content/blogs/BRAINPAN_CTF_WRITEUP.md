@@ -499,7 +499,7 @@ except:
     print("Could not connect.")
 ```
 
-The JMP ESP(retn)address must be converted into little-endian byte order before being inserted into the payload.
+The JMP ESP address must be converted into little-endian byte order before being inserted into the payload.
 
 Make sure listener is setup.
 
@@ -579,7 +579,7 @@ If the utility was executed with root privileges and permitted this escape, the 
 
 ---
 
-## 12. Attack Path Summary
+## Attack Path Summary
 
 The compromise followed this sequence:
 
@@ -599,7 +599,7 @@ The compromise followed this sequence:
 
 ---
 
-## 13. Lessons Learned
+## Lessons Learned
 
 This machine demonstrates several important exploit-development and penetration-testing concepts:
 
