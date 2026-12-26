@@ -129,7 +129,7 @@ gobuster dir -r \
 ```
 ![Gobuster second scan](/images/gobuster2.png)
 
-This provided a more targeted enumeration of common web files and extensions.
+We use a different word-list for web-content and confirm our findings.\
 
 ---
 
