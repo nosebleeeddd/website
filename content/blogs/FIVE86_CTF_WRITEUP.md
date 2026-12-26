@@ -128,6 +128,7 @@ gobuster dir -r \
 -x .txt,.bak,.php,.html
 ```
 ![Gobuster second scan](/images/gobuster2.png)
+
 This provided a more targeted enumeration of common web files and extensions.
 
 ---
