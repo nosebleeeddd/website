@@ -11,7 +11,7 @@ tags:
   - Privilege Escalation
   - Web Exploitation
   - VulnHub
-image: /images/[machine-image].png
+image: /images/five86Machine.png
 description: "A Linux penetration testing walkthrough covering OpenNetAdmin remote code execution, password hash cracking, SSH lateral movement, and privilege escalation to root."
 toc: true
 ---
@@ -84,7 +84,6 @@ http://192.168.155.144/ona
 
 The page revealed an OpenNetAdmin installation running version **18.1.1**.
 
-![OpenNetAdmin page](/images/[ona-page].png)
 
 ### Webmin Enumeration — Port 10000
 
@@ -98,7 +97,6 @@ https://192.168.155.144:10000
 
 revealed a Webmin login portal running MiniServ 1.920.
 
-![Webmin login portal](/images/[webmin-login].png)
 
 No credentials were available at this stage, so the service was documented for potential investigation later.
 
@@ -114,13 +112,12 @@ gobuster dir -r \
 
 The scan revealed the previously discovered `robots.txt` file and an interesting `/reports` directory.
 
-![Gobuster initial scan](/images/[gobuster-initial].png)
+![Gobuster initial scan](/images/gobuster1.png)
 
 Accessing `/reports` prompted for a username and password.
 
 This suggested that the directory was protected by HTTP authentication, potentially configured through an Apache `.htpasswd` file.
 
-![Reports authentication prompt](/images/[reports-login].png)
 
 To investigate further, a second Gobuster scan was performed using SecLists and additional file extensions.
 
@@ -130,7 +127,7 @@ gobuster dir -r \
 -w /usr/share/seclists/Discovery/Web-Content/common.txt \
 -x .txt,.bak,.php,.html
 ```
-
+![Gobuster second scan](/images/gobuster2.png)
 This provided a more targeted enumeration of common web files and extensions.
 
 ---
@@ -193,7 +190,6 @@ done
 
 Successful execution provided remote command execution through the OpenNetAdmin application.
 
-![OpenNetAdmin RCE](/images/[ona-rce].png)
 
 This established the initial foothold and allowed further enumeration of the target filesystem.
 
@@ -211,7 +207,7 @@ ls -la /var/www
 
 The enumeration revealed an `.htpasswd` file.
 
-![HTpasswd discovery](/images/[htpasswd-discovery].png)
+![HTpasswd discovery](/images/htpassword.png)
 
 The file was inspected to identify its contents.
 
@@ -239,7 +235,7 @@ hash-identifier
 
 The hash was identified as an Apache MD5 (`$apr1$`) hash.
 
-![Hash identification](/images/[hash-identification].png)
+![Hash identification](/images/hashID.png)
 
 The hash was saved locally for password-cracking attempts.
 
@@ -267,7 +263,6 @@ This removed candidate passwords that did not contain all six required character
 
 The resulting wordlist was significantly smaller and more efficient to process.
 
-![Crunch wordlist generation](/images/[wordlist-generation].png)
 
 ### Cracking the Password with John the Ripper
 
@@ -292,8 +287,6 @@ Username: douglas
 Password: fatherrrrr
 ```
 
-![John the Ripper results](/images/[john-cracking].png)
-
 ---
 
 ## 5. Initial Access — SSH
@@ -307,8 +300,6 @@ ssh douglas@192.168.155.144
 ```
 
 The recovered password was supplied when prompted.
-
-![SSH access as Douglas](/images/[ssh-douglas].png)
 
 Successful authentication provided access to the system as the user `douglas`.
 
@@ -344,7 +335,7 @@ Further inspection revealed that Jen's mail file was accessible.
 ls -alh /var/mail/jen
 ```
 
-![Douglas enumeration](/images/[douglas-enumeration].png)
+![Douglas enumeration](/images/enumDouglas.png)
 
 The combination of the sudo permission and accessible filesystem paths presented an opportunity for lateral movement.
 
@@ -370,7 +361,6 @@ sudo -u jen cp /tmp/id_rsa.pub /home/jen/.ssh/authorized_keys
 
 This placed the public key inside Jen's `authorized_keys` file, allowing SSH public-key authentication.
 
-![SSH key placement](/images/[jen-ssh-key].png)
 
 ### Accessing Jen's Account
 
@@ -404,7 +394,6 @@ Fire!Fire!
 
 This provided another opportunity for lateral movement.
 
-![Jen mail enumeration](/images/[jen-mail].png)
 
 ### Switching to Moss
 
@@ -415,8 +404,6 @@ su -l moss
 ```
 
 After entering the recovered password, access was successfully obtained.
-
-![Access as Moss](/images/[moss-access].png)
 
 ---
 
@@ -438,7 +425,7 @@ Inside this directory was an executable named:
 upyourgame
 ```
 
-![Moss home directory enumeration](/images/[moss-enumeration].png)
+![Moss home directory enumeration](/images/mossEnum.png)
 
 The executable appeared to provide a potential path to elevated privileges.
 
@@ -455,16 +442,13 @@ The executable was launched:
 ```bash
 ./upyourgame
 ```
-
-Following execution, the current user identity was checked.
+We are spammed with questions, but after answering we are granted root.
 
 ```bash
 id
 ```
 
 The output confirmed that the process had obtained root privileges.
-
-![Root privilege confirmation](/images/[root-confirmation].png)
 
 ### Retrieving the Root Flag
 
@@ -477,7 +461,7 @@ cat flag.txt
 
 The root flag was successfully retrieved, confirming completion of the machine.
 
-![Root flag](/images/[root-flag].png)
+![Root flag](/images/flag.png)
 
 ---
 
