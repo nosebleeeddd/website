@@ -10,7 +10,7 @@ tags:
   - GoldenEye
   - Enumeration
   - Privilege Escalation
-image: /images/goldeneye.png
+image: /images/goldeneye_ctf.png
 description: "A penetration testing walkthrough of the GoldenEye machine, covering SMTP enumeration, POP3 credential discovery, Moodle exploitation, reverse shell access, and Linux privilege escalation."
 toc: true
 ---
